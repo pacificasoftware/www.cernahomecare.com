@@ -13,6 +13,21 @@
 
 export const blogPosts: BlogPost[] = [
     {
+        slug: "7-signs-parent-living-alone",
+        title: "7 Signs Your Aging Parent May Need Help Living Alone",
+        author: "Cerna Homecare",
+        date: "November 2026",
+        categories: ["In Homecare Blog", "Senior Care"],
+        image: "/assets/blog/blog_header.png",
+        excerpt:
+            "Is your aging parent struggling to live independently? Discover seven warning signs that may indicate your loved one needs additional support at home.",
+        seoTitle:
+            "7 Signs Your Aging Parent May Need Help Living Alone | Cerna Homecare",
+        seoDescription:
+            "Learn seven important signs that your aging parent may need help living alone and how professional home care can support their safety and independence.",
+        html: "",
+    },
+    {
         slug: "how-to-prevent-falls-at-home-a-guide-for-families-caring-for-aging-parents",
         title: "How to Prevent Falls at Home: A Guide for Families Caring for Aging Parents",
         author: "BDPCerna-19-Admin1!",

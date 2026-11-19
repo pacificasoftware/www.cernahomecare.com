@@ -1,4 +1,5 @@
-﻿import Image from "next/image";
+﻿
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts } from "@/lib/blogPosts";
@@ -35,105 +36,164 @@ export default async function BlogDetailPage({
     params: Promise<{ slug: string }>;
 }) {
     const { slug } = await params;
-    const post = blogPosts.find((item) => item.slug === slug);
+
+    const post = blogPosts.find(
+        (item) => item.slug === slug
+    );
 
     if (!post) {
         notFound();
     }
 
     const imageSrc =
-        post.image && post.image.startsWith("/")
+        post.image?.startsWith("/")
             ? post.image
-            : "/assets/blog/default.webp";
+            : "/assets/blog/cerna-blog-placeholder.png";
 
     return (
-        <main className="bg-white">
-            <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white">
-                <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-10 lg:py-16">
+        <main className="cerna-blog-page">
+
+            {/* ARTICLE HEADER */}
+
+            <section className="cerna-blog-header">
+                <div className="cerna-blog-container">
+
                     <Link
                         href="/blog"
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 transition hover:text-blue-800"
+                        className="cerna-blog-back"
                     >
                         ← Back to Articles
                     </Link>
 
-                    <div className="mt-8">
-                        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
-                            {post.categories.join(" • ")}
-                        </p>
+                    <div className="cerna-blog-header-content">
 
-                        <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
+                        <div className="cerna-blog-category">
+                            {post.categories.join(" • ")}
+                        </div>
+
+                        <h1 className="cerna-blog-title">
                             {post.title}
                         </h1>
 
-                        <p className="mt-4 text-base text-slate-500">
-                            By <span className="font-medium text-slate-700">{post.author}</span>
-                            <span className="mx-2 text-slate-300">|</span>
+                        <div className="cerna-blog-meta">
+                            By <strong>{post.author}</strong>
+                            <span className="cerna-blog-meta-divider">
+                                •
+                            </span>
                             {post.date}
-                        </p>
+                        </div>
+
                     </div>
                 </div>
             </section>
 
-            <article className="mx-auto max-w-4xl px-6 py-12 sm:px-8 lg:px-10 lg:py-14">
-                {post.image && (
-                    <div className="events-card-image-wrap">
-                        <Image
-                            src={imageSrc}
-                            alt={post.title}
-                            width={420}
-                            height={260}
-                            className="object-cover"
-                        />
+            {/* MAIN ARTICLE */}
+
+            <article className="cerna-blog-article">
+                <div className="cerna-blog-container">
+
+                    {/* INTRODUCTORY SECTION */}
+
+                    <div className="cerna-blog-intro">
+
+                        <div className="cerna-blog-featured-image">
+                            <Image
+                                src={imageSrc}
+                                alt={post.title}
+                                width={600}
+                                height={400}
+                                sizes="(max-width: 900px) 100vw, 440px"
+                                className="cerna-blog-image"
+                                priority
+                            />
+                        </div>
+
+                        <div className="cerna-blog-intro-content">
+
+                            <div className="cerna-blog-intro-label">
+                                CERNA HOME CARE INSIGHTS
+                            </div>
+
+                            <h2>
+                                Helping Families Make
+                                Informed Care Decisions
+                            </h2>
+
+                            <p>
+                                {post.excerpt}
+                            </p>
+
+                        </div>
                     </div>
-                )}
 
-                <div className="mx-auto max-w-3xl blog-content">
-                    <div
-                        className="
-                        prose prose-slate prose-lg max-w-none
-                        prose-headings:mt-10
-                        prose-headings:font-bold
-                        prose-headings:tracking-tight
-                        prose-headings:text-[#004469]
-                        prose-h2:text-2xl
-                        prose-h2:sm:text-3xl
-                        prose-p:mt-5
-                        prose-p:text-lg
-                        prose-p:leading-8
-                        prose-p:text-slate-700
-                        prose-ul:mt-5
-                        prose-ul:list-disc
-                        prose-ul:pl-6
-                        prose-ul:space-y-3
-                        prose-li:text-slate-700
-                        prose-strong:text-slate-900
-                        prose-a:text-blue-700
-                        prose-a:no-underline
-                        hover:prose-a:text-blue-800
-                    "
-                        dangerouslySetInnerHTML={{ __html: post.html.replace(/\\n/g, "") }}
-                    />
-                </div>
+                    {/* ARTICLE CONTENT */}
 
-                <div className="mx-auto mt-14 max-w-3xl rounded-3xl border border-blue-100 bg-blue-50 px-6 py-8 sm:px-8">
-                    <h3 className="text-2xl font-bold text-slate-900">
-                        Ready to learn more?
-                    </h3>
-                    <p className="mt-3 text-base leading-7 text-slate-700">
-                        Contact Cerna Homecare to learn how personalized support can help
-                        your family move forward with confidence.
-                    </p>
-                    <div className="mt-6">
+                    <div className="cerna-blog-reading-layout">
+
+                        <div className="cerna-blog-content">
+
+                            <div
+                                className="cerna-blog-html"
+                                dangerouslySetInnerHTML={{
+                                    __html: post.html
+                                        .replace(/\\n/g, "")
+                                        .replace(/<img\b[^>]*>/gi, (imgTag) => {
+                                            const srcMatch = imgTag.match(
+                                                /\bsrc\s*=\s*["']([^"']*)["']/i
+                                            );
+
+                                            if (!srcMatch || !srcMatch[1].trim()) {
+                                                return "";
+                                            }
+
+                                            return imgTag.replace(
+                                                /<img\b/i,
+                                                '<img onerror="this.style.display=\'none\';this.removeAttribute(\'width\');this.removeAttribute(\'height\')"'
+                                            );
+                                        }),
+                                }}
+                            />
+
+                        </div>
+                    </div>
+
+                    {/* CALL TO ACTION */}
+
+                    <div className="cerna-blog-cta">
+
+                        <div>
+                            <h3>
+                                Need Support for Your Loved One?
+                            </h3>
+
+                            <p>
+                                Cerna Home Care provides personalized
+                                in-home care services to help seniors
+                                maintain comfort, dignity, and
+                                independence.
+                            </p>
+                        </div>
+
                         <Link
                             href="/contact"
-                            className="inline-flex items-center rounded-full bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+                            className="cerna-blog-cta-button"
                         >
-                            Contact Us
+                            Contact Cerna Home Care
+                        </Link>
+
+                    </div>
+
+                    {/* BACK LINK */}
+
+                    <div className="cerna-blog-footer">
+                        <Link href="/blog">
+                            ← View All Articles
                         </Link>
                     </div>
+
                 </div>
             </article>
+
         </main>
     );
 }

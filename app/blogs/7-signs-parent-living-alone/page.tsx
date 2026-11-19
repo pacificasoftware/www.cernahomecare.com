@@ -1,5 +1,6 @@
-﻿import type { Metadata } from "next";
+﻿import type { Metadata } from "next";  
 import Link from "next/link";
+import Image from "next/image";
 
 /**
  * Cerna Home Care blog article
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
         description:
             "Seven signs your parent may need extra support at home—and what families can do next.",
         type: "article",
-        url: "https://www.cernahomecare.com/blog/7-signs-parent-living-alone",
+        url: "https://www.cernahomecare.com/blogs/7-signs-parent-living-alone",
         siteName: "Cerna Home Care",
     },
 };
@@ -77,7 +78,7 @@ const signs = [
 
 export default function SevenSignsParentLivingAlonePage() {
     const articleUrl =
-        "https://www.cernahomecare.com/blog/7-signs-parent-living-alone";
+        "https://www.cernahomecare.com/blogs/7-signs-parent-living-alone";
     const structuredData = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -100,25 +101,23 @@ export default function SevenSignsParentLivingAlonePage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
             />
 
-            <header className="bg-gradient-to-br from-[#f0f5e9] via-[#f9faf6] to-white py-14 sm:py-20">
-                <div className="mx-auto max-w-4xl px-5 sm:px-8">
-                    <nav aria-label="Breadcrumb" className="mb-7 text-sm text-slate-600">
-                        <Link href="/" className="hover:text-[#315e1b] hover:underline">Home</Link>
-                        <span aria-hidden="true" className="mx-2">/</span>
-                        <Link href="/blog" className="hover:text-[#315e1b] hover:underline">Blog</Link>
-                        <span aria-hidden="true" className="mx-2">/</span>
-                        <span aria-current="page">7 Signs</span>
-                    </nav>
-                    <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-[#315e1b]">
-                        Senior Safety &amp; Family Care
-                    </p>
-                    <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-[#285215] sm:text-5xl">
-                        7 Signs It&apos;s Time to Get Help for a Parent Living Alone
-                    </h1>
-                    <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-                        Recognizing when a little extra support could help your loved one stay safer and more comfortable at home.
-                    </p>
-                </div>
+            {/* CERNA BLOG HEADER IMAGE */}
+            <header className="w-full bg-white">
+
+                <h1 className="sr-only">
+                    7 Signs It's Time to Get Help for a Parent Living Alone
+                </h1>
+
+                <Image
+                    src="/assets/blog/blog_header.png"
+                    alt="7 Signs It's Time to Get Help for a Parent Living Alone - Cerna Home Care"
+                    width={1017}
+                    height={306}
+                    priority
+                    sizes="100vw"
+                    className="block h-auto w-full"
+                />
+
             </header>
 
             <article className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-14">

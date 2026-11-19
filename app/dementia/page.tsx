@@ -26,14 +26,15 @@ export default function GuideDementiaLandingPage() {
 
                 <section className="hero">
                     <div className="heroContent">
-                        <div className="heroLogo" aria-label="Cerna Homecare">
-                            <div className="brand">
-                                <div className="brandMark" aria-hidden="true">C</div>
-                                <div className="brandText">
-                                    <strong>CERNA</strong>
-                                    <span>Homecare</span>
-                                </div>
-                            </div>
+                        <div className="heroLogo">
+                            <Image
+                                src="/assets/cerna-caring-seniorsV2.webp"
+                                alt="Cerna Homecare — Caring for Seniors"
+                                width={200}
+                                height={97}
+                                priority
+                                className="heroLogoImage"
+                            />
                         </div>
                         <div className="eyebrow">SPECIALIZED DEMENTIA CARE SUPPORT</div>
                         <h1>Caring for someone with DEMENTIA shouldn&apos;t mean doing it alone.</h1>
@@ -102,7 +103,23 @@ export default function GuideDementiaLandingPage() {
                 color: #092c56;
                 font-family: Arial,Helvetica,sans-serif;
             }
+           .heroLogo {
+                display: inline-flex;
+                align-self: flex-start;
+                padding: 0;
+                margin: 0 0 22px;
+                background: transparent;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
 
+            .heroLogoImage {
+                display: block;
+                width: 200px;
+                height: auto;
+                object-fit: contain;
+            }
             .guideLanding * {
                 box-sizing: border-box;
             }
