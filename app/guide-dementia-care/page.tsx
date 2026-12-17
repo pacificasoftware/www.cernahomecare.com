@@ -173,7 +173,7 @@ export default function GuideDementiaCarePage() {
                         </li>
 
                         <li>
-                            Original Medicare Parts A and B, with
+                            Original Medicare Parts A & B, with
                             Medicare as the primary payer—not Medicare
                             Advantage or PACE.
                         </li>

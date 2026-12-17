@@ -14,16 +14,13 @@ const benefits = [
     { icon: "✦", title: "Personalized Care Navigation", description: "Dedicated dementia care guidance" },
     { icon: "◷", title: "24/7 Caregiver Support", description: "Help when your family needs it" },
     { icon: "♡", title: "Respite Care", description: "Covered relief for eligible caregivers" },
+    { icon: "✓", title: "Medicare A&B Required", description: "" },
 ];
 
 export default function GuideDementiaLandingPage() {
     return (
         <main className="guideLanding">
             <div className="landingShell">
-                <header className="brandBar">
-                    <span className="programLabel">MEDICARE GUIDE PROGRAM</span>
-                </header>
-
                 <section className="hero">
                     <div className="heroContent">
                         <div className="heroLogo">
@@ -37,7 +34,7 @@ export default function GuideDementiaLandingPage() {
                             />
                         </div>
                         <div className="eyebrow">SPECIALIZED DEMENTIA CARE SUPPORT</div>
-                        <h1>Caring for someone with DEMENTIA shouldn&apos;t mean doing it alone.</h1>
+                        <h1>Free DEMENTIA Care Services</h1>
 
                         <div className="benefitList">
                             {benefits.map((benefit) => (
@@ -45,7 +42,7 @@ export default function GuideDementiaLandingPage() {
                                     <div className="benefitIcon" aria-hidden="true">{benefit.icon}</div>
                                     <div className="benefitCopy">
                                         <strong>{benefit.title}</strong>
-                                        <span>{benefit.description}</span>
+                                        {benefit.description && <span>{benefit.description}</span>}
                                     </div>
                                 </div>
                             ))}
@@ -80,10 +77,8 @@ export default function GuideDementiaLandingPage() {
 
                         <div className="fundingCard">
                             <div className="fundingText">
-                                <span className="fundingLabel">2026–2027 GUIDE RESPITE BENEFIT</span>
-                                <strong>Up to $2,625</strong>
-                                <strong>in FREE respite</strong>
-                                <p>caregiving services for eligible Medicare beneficiaries</p>
+                                <strong>Up to 70 hours of care</strong>
+                                <p>for eligible Medicare beneficiaries</p>
                             </div>
                             <div className="fundingSymbol" aria-hidden="true">♡</div>
                         </div>
@@ -133,14 +128,6 @@ export default function GuideDementiaLandingPage() {
                 flex-direction: column;
             }
 
-            .brandBar {
-                display: flex;
-                justify-content: flex-end;
-                align-items: center;
-                gap: 20px;
-                padding-bottom: 10px;
-            }
-
             .heroLogo {
                 margin: 0 0 18px;
             }
@@ -183,20 +170,6 @@ export default function GuideDementiaLandingPage() {
                 font-weight: 700;
                 letter-spacing: 3.3px;
                 color: #698495;
-            }
-
-            .programLabel {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                background: #e9f2fc;
-                border-radius: 999px;
-                padding: 16px 23px;
-                font-size: 11px;
-                font-weight: 800;
-                letter-spacing: 2.4px;
-                color: #0d376a;
-                text-align: center;
             }
 
             .hero {
@@ -275,6 +248,11 @@ export default function GuideDementiaLandingPage() {
             .benefit:nth-child(3) .benefitIcon {
                 background: #f9e0ec;
                 color: #dc4b8b;
+            }
+
+            .benefit:nth-child(4) .benefitIcon {
+                background: #e9f2fc;
+                color: #0d376a;
             }
 
             .benefitCopy {
@@ -411,11 +389,11 @@ export default function GuideDementiaLandingPage() {
                 gap: 6px;
             }
 
-            .guideLeadForm h2 {
-                font-size: 22px;
+         .guideLeadForm h2 {
+                font-size: 16px;
                 font-weight: 800;
-                line-height: 1.16;
-                margin: 0 0 13px;
+                line-height: 1.15;
+                margin: 0 0 7px;
                 color: #092e61;
             }
 
@@ -562,14 +540,6 @@ export default function GuideDementiaLandingPage() {
                 min-width: 0;
             }
 
-            .fundingLabel {
-                color: #154475;
-                font-size: 11px;
-                font-weight: 800;
-                letter-spacing: 1.8px;
-                margin-bottom: 10px;
-            }
-
             .fundingText strong {
                 color: #092f64;
                 font-size: clamp(29px,3vw,43px);
@@ -666,7 +636,7 @@ export default function GuideDementiaLandingPage() {
                 }
 
                 .benefitList {
-                    grid-template-columns: repeat(3,minmax(0,1fr));
+                    grid-template-columns: repeat(2,minmax(0,1fr));
                     gap: 14px;
                 }
 
@@ -721,14 +691,6 @@ export default function GuideDementiaLandingPage() {
 
                 .brandText span {
                     font-size: 9px;
-                }
-
-                .programLabel {
-                    padding: 10px 11px;
-                    max-width: 150px;
-                    font-size: 9px;
-                    letter-spacing: 1px;
-                    line-height: 1.4;
                 }
 
                 .hero h1 {
@@ -795,11 +757,6 @@ export default function GuideDementiaLandingPage() {
 
                 .fundingCard {
                     padding: 19px;
-                }
-
-                .fundingLabel {
-                    font-size: 9px;
-                    letter-spacing: 1.1px;
                 }
 
                 .fundingText strong {

@@ -47,7 +47,7 @@ export default function GuideLeadForm() {
 
     return (
         <form className="guideLeadForm" onSubmit={handleSubmit}>
-            <h2>Request More Information</h2>
+            <h2>Request Information</h2>
             <label htmlFor="guide-name">Name</label>
             <input id="guide-name" autoComplete="name" required maxLength={120}
                 value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" />
