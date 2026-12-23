@@ -170,6 +170,11 @@ REM ==========================================
 echo.
 echo Building production Next.js application...
 
+REM NEXT_PUBLIC variables are embedded in the browser bundle at build time.
+REM Force the production public site key, regardless of local .env overrides.
+REM setlocal at the top keeps this change scoped to this deployment.
+set "NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAAG7JEyxzEP1WhFqr"
+
 call npm run build
 
 if errorlevel 1 (
@@ -359,6 +364,22 @@ if not exist "%STAGING%\web.config" (
 
 if not exist "%STAGING%\.env.production" (
     echo ERROR: .env.production is missing from staging folder.
+    exit /b 1
+)
+
+
+REM ==========================================
+REM Verify production Turnstile site key
+REM ==========================================
+
+echo.
+echo Checking Turnstile key in staged browser JavaScript...
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; $prod=$false; $dev=$false; foreach ($file in (Get-ChildItem -LiteralPath '%STAGING%\.next\static' -Recurse -Filter '*.js' -File)) { $js=[System.IO.File]::ReadAllText($file.FullName); if ($js.Contains('0x4AAAAAAG7JEyxzEP1WhFqr')) { $prod=$true }; if ($js.Contains('0x4AAAAAAG9ClNjFsiJ96OKQ')) { $dev=$true } }; if (-not $prod) { throw 'Production Turnstile key not found.' }; if ($dev) { throw 'Development Turnstile key found.' }; Write-Host 'Production Turnstile site key verified.'"
+
+if errorlevel 1 (
+    echo ERROR: Turnstile key verification failed.
+    echo Production deployment cancelled.
     exit /b 1
 )
 

@@ -5,9 +5,7 @@ import Image from "next/image";
 
 import ContactForm from "./ContactForm";
 
-import {
-    getLocationBySlug,
-} from "@/lib/locations";
+import { getLocationBySlug } from "@/lib/locations";
 
 export const metadata = {
     title: "Contact Us | Cerna Homecare",
@@ -15,8 +13,7 @@ export const metadata = {
         "Get in touch with Cerna Homecare. Contact sales, support, or ask a question through our contact form.",
 };
 
-const CORPORATE_LOCATION_SLUG =
-    "orange-county";
+const CORPORATE_LOCATION_SLUG = "orange-county";
 
 function InfoCard({
     icon,
@@ -34,9 +31,7 @@ function InfoCard({
     return (
         <div
             className="rounded-[8px] border-[8px] border-transparent p-10 text-center shadow-sm"
-            style={{
-                backgroundColor: "#00456B",
-            }}
+            style={{ backgroundColor: "#00456B" }}
         >
             <div className="mb-6 flex justify-center">
                 <Image
@@ -59,9 +54,7 @@ function InfoCard({
             <a
                 href={buttonHref}
                 className="inline-flex items-center justify-center rounded-none px-8 py-5 text-2xl font-bold text-white transition hover:opacity-90"
-                style={{
-                    backgroundColor: "#DD8500",
-                }}
+                style={{ backgroundColor: "#DD8500" }}
             >
                 {buttonText}
             </a>
@@ -70,111 +63,31 @@ function InfoCard({
 }
 
 export default async function ContactUsPage() {
-    /*
-    |--------------------------------------------------------------------------
-    | Corporate Location
-    |--------------------------------------------------------------------------
-    |
-    | Corporate contact information comes from the Orange County
-    | location record in the database.
-    |
-    */
+    // Corporate information is sourced from the Orange County location record.
+    const location = await getLocationBySlug(CORPORATE_LOCATION_SLUG);
 
-    const location =
-        await getLocationBySlug(
-            CORPORATE_LOCATION_SLUG
-        );
+    const tollFreePhone = location?.tollFreePhone?.trim() ?? "";
+    const regularPhone = location?.phone?.trim() ?? "";
 
-    /*
-    |--------------------------------------------------------------------------
-    | Database Phone Numbers
-    |--------------------------------------------------------------------------
-    */
+    // Sales: toll-free first, regular phone as fallback.
+    const salesPhone = tollFreePhone || regularPhone;
+    const salesPhoneHref = tollFreePhone
+        ? location?.tollFreePhoneHref?.trim() || makePhoneHref(tollFreePhone)
+        : regularPhone
+            ? location?.phoneHref?.trim() || makePhoneHref(regularPhone)
+            : "";
 
-    const tollFreePhone =
-        location?.tollFreePhone?.trim() ??
-        "";
-
-    const regularPhone =
-        location?.phone?.trim() ??
-        "";
-
-    /*
-    |--------------------------------------------------------------------------
-    | Sales Phone
-    |--------------------------------------------------------------------------
-    |
-    | Prefer Toll-Free.
-    | Fall back to regular phone.
-    |
-    */
-
-    const salesPhone =
-        tollFreePhone ||
-        regularPhone;
-
-    const salesPhoneHref =
-        tollFreePhone
-            ? (
-                location
-                    ?.tollFreePhoneHref
-                    ?.trim() ||
-                makePhoneHref(
-                    tollFreePhone
-                )
-            )
-            : regularPhone
-                ? (
-                    location
-                        ?.phoneHref
-                        ?.trim() ||
-                    makePhoneHref(
-                        regularPhone
-                    )
-                )
-                : "";
-
-    /*
-    |--------------------------------------------------------------------------
-    | Support Phone
-    |--------------------------------------------------------------------------
-    |
-    | Prefer the regular/local office phone.
-    | Fall back to Toll-Free if regular phone is blank.
-    |
-    */
-
-    const supportPhone =
-        regularPhone ||
-        tollFreePhone;
-
-    const supportPhoneHref =
-        regularPhone
-            ? (
-                location
-                    ?.phoneHref
-                    ?.trim() ||
-                makePhoneHref(
-                    regularPhone
-                )
-            )
-            : tollFreePhone
-                ? (
-                    location
-                        ?.tollFreePhoneHref
-                        ?.trim() ||
-                    makePhoneHref(
-                        tollFreePhone
-                    )
-                )
-                : "";
+    // Support: regular phone first, toll-free as fallback.
+    const supportPhone = regularPhone || tollFreePhone;
+    const supportPhoneHref = regularPhone
+        ? location?.phoneHref?.trim() || makePhoneHref(regularPhone)
+        : tollFreePhone
+            ? location?.tollFreePhoneHref?.trim() || makePhoneHref(tollFreePhone)
+            : "";
 
     return (
         <main>
-            {/* ============================================================= */}
             {/* HERO */}
-            {/* ============================================================= */}
-
             <section className="relative min-h-[620px] overflow-hidden">
                 <Image
                     src="/assets/caregiver-helping-elderly-patient-hero.png"
@@ -196,17 +109,14 @@ export default async function ContactUsPage() {
                             Cerna Homecare has several offices and is always expanding into new
                             areas. The following information will help you get in contact with
                             the location that is nearest to you. If you are not finding what you
-                            need, please feel free to contact us by filling out the form entitled
-                            Customer Service.
+                            need, please feel free to contact us using the Request Information
+                            form below.
                         </p>
 
                         <Link
                             href="/locations"
                             className="inline-flex items-center justify-center px-10 py-5 text-2xl font-bold text-white transition hover:opacity-90"
-                            style={{
-                                backgroundColor:
-                                    "#195FA0",
-                            }}
+                            style={{ backgroundColor: "#195FA0" }}
                         >
                             OUR LOCATIONS
                         </Link>
@@ -214,81 +124,47 @@ export default async function ContactUsPage() {
                 </div>
             </section>
 
-            {/* ============================================================= */}
             {/* CONTACT CARDS */}
-            {/* ============================================================= */}
-
             <section className="bg-[#F4F4F4] px-6 py-14 md:px-10 md:py-20">
                 <div className="mx-auto grid max-w-[1320px] gap-8 md:grid-cols-2">
-                    {/* ===================================================== */}
-                    {/* SALES */}
-                    {/* ===================================================== */}
-
                     {salesPhone ? (
                         <InfoCard
                             icon="/assets/phone.png"
                             title="Talk to Sales"
                             description="Interested in getting Homecare services? Speak to a representative now."
-                            buttonText={
-                                salesPhone
-                            }
-                            buttonHref={
-                                salesPhoneHref
-                            }
+                            buttonText={salesPhone}
+                            buttonHref={salesPhoneHref}
                         />
                     ) : null}
-
-                    {/* ===================================================== */}
-                    {/* SUPPORT */}
-                    {/* ===================================================== */}
 
                     {supportPhone ? (
                         <InfoCard
                             icon="/assets/quote.png"
                             title="Contact Support"
                             description="Sometimes you need a little help. Don’t worry, We’re here for you 24/7."
-                            buttonText={
-                                supportPhone
-                            }
-                            buttonHref={
-                                supportPhoneHref
-                            }
+                            buttonText={supportPhone}
+                            buttonHref={supportPhoneHref}
                         />
                     ) : null}
                 </div>
             </section>
 
-            {/* ============================================================= */}
             {/* CONTACT FORM */}
-            {/* ============================================================= */} 
             <section className="bg-[#F4F4F4] px-4 pb-16 md:px-10 md:pb-24">
                 <div className="mx-auto w-[88%] max-w-[900px] md:w-full">
-
                     <h2 className="mb-8 text-center text-3xl font-bold text-[#00456B] md:text-5xl">
-                        Ask A Question
+                        Request Information
                     </h2>
 
                     <div className="rounded-[8px] bg-white p-4 shadow-sm sm:p-6 md:p-10">
                         <ContactForm />
                     </div>
-
                 </div>
             </section>
         </main>
     );
 }
 
-/*
-|--------------------------------------------------------------------------
-| Phone Href Helper
-|--------------------------------------------------------------------------
-*/
-
-function makePhoneHref(
-    phone: string
-) {
-    return `tel:${phone.replace(
-        /[^\d+]/g,
-        ""
-    )}`;
+function makePhoneHref(phone: string) {
+    return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
