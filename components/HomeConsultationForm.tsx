@@ -1,5 +1,4 @@
-﻿
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -53,7 +52,6 @@ export default function HomeConsultationForm({
         const phone = clean(formData.get("phone"));
         const email = clean(formData.get("email"));
         const selectedPurpose = clean(formData.get("purpose"));
-        const submittedMessage = clean(formData.get("message"));
 
         const nameParts = fullName.split(/\s+/).filter(Boolean);
 
@@ -61,13 +59,12 @@ export default function HomeConsultationForm({
         setIsError(false);
         setStatusMessage("");
 
-        // Validate required fields
+        // Validate required fields (no message field)
         if (
             !fullName ||
             !phone ||
             !email ||
-            !selectedPurpose ||
-            !submittedMessage
+            !selectedPurpose
         ) {
             setIsError(true);
             setStatusMessage("Please complete all required fields.");
@@ -95,6 +92,12 @@ export default function HomeConsultationForm({
         const firstName = nameParts[0] || fullName;
         const lastName = nameParts.slice(1).join(" ") || "N/A";
 
+        // The Cerna email API requires a non-empty message.
+        // Generate it from the inquiry type rather than asking the visitor to type one.
+        const generatedMessage = selectedPurpose === "jobs"
+            ? "Visitor is requesting information about employment through the home page."
+            : "Visitor is requesting information about home care services through the home page.";
+
         const payload = {
             purpose: selectedPurpose,
             inquiryType: selectedPurpose,
@@ -114,7 +117,7 @@ export default function HomeConsultationForm({
             message: [
                 `Inquiry Type: ${selectedPurpose}`,
                 "",
-                submittedMessage,
+                generatedMessage,
             ].join("\n"),
 
             company: "",
@@ -146,7 +149,6 @@ export default function HomeConsultationForm({
                 result = null;
             }
 
-            // HTTP failures or explicit API failures
             // HTTP failures or explicit API failures
             if (!response.ok || result?.success === false) {
 
@@ -200,7 +202,7 @@ export default function HomeConsultationForm({
             setIsError(true);
 
             setStatusMessage(
-                "Sorry, we could not send your message right now."
+                "Sorry, we could not send your request right now."
             );
         } finally {
             setIsSubmitting(false);
@@ -276,16 +278,6 @@ export default function HomeConsultationForm({
                 />
             </div>
 
-            <div className="mb-5">
-                <textarea
-                    name="message"
-                    required
-                    rows={4}
-                    placeholder="Your message"
-                    className="w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-300 focus:border-sky-300"
-                />
-            </div>
-
             <button
                 type="submit"
                 disabled={isSubmitting}
@@ -299,8 +291,8 @@ export default function HomeConsultationForm({
                     role={isError ? "alert" : "status"}
                     aria-live="polite"
                     className={`mt-4 text-center text-sm font-semibold ${isError
-                            ? "text-red-300"
-                            : "text-green-300"
+                        ? "text-red-300"
+                        : "text-green-300"
                         }`}
                 >
                     {statusMessage}

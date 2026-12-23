@@ -364,24 +364,24 @@ export default async function CorporateServicePage({ params }: Props) {
                             ))}
                         </div>
 
-                        <div className="mt-12 rounded-[28px] bg-slate-50 p-8 ring-1 ring-slate-200">
-                            <h3 className="text-2xl font-extrabold text-[#00456B]">
-                                Need help choosing the right type of care?
-                            </h3>
+                        {/*<div className="mt-12 rounded-[28px] bg-slate-50 p-8 ring-1 ring-slate-200">*/}
+                        {/*    <h3 className="text-2xl font-extrabold text-[#00456B]">*/}
+                        {/*        Need help choosing the right type of care?*/}
+                        {/*    </h3>*/}
 
-                            <p className="mt-4 text-lg leading-8 text-slate-700">
-                                Contact Cerna Homecare to discuss your family&apos;s
-                                needs and learn whether{" "}
-                                {service.title.toLowerCase()} is the right fit.
-                            </p>
+                        {/*    <p className="mt-4 text-lg leading-8 text-slate-700">*/}
+                        {/*        Contact Cerna Homecare to discuss your family&apos;s*/}
+                        {/*        needs and learn whether{" "}*/}
+                        {/*        {service.title.toLowerCase()} is the right fit.*/}
+                        {/*    </p>*/}
 
-                            <Link
-                                href="/contact-us"
-                                className="mt-6 inline-flex rounded-full bg-[#DD8500] px-6 py-3 font-bold text-white"
-                            >
-                                Contact Cerna Homecare
-                            </Link>
-                        </div>
+                        {/*    <Link*/}
+                        {/*        href="/contact-us"*/}
+                        {/*        className="mt-6 inline-flex rounded-full bg-[#DD8500] px-6 py-3 font-bold text-white"*/}
+                        {/*    >*/}
+                        {/*        Contact Cerna Homecare*/}
+                        {/*    </Link>*/}
+                        {/*</div>*/}
                     </div>
 
                     {/* SIDEBAR */}

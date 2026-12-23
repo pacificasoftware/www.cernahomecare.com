@@ -244,7 +244,7 @@ export default async function LocationPage({ params }: Props) {
                             </p>
 
                             <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-                                Request a free consultation
+                                Request Information
                             </h2>
 
                             <p className="mt-4 max-w-2xl text-base leading-7 text-slate-200">

@@ -398,7 +398,7 @@ export default async function CernaHomePage() {
                                             href="/getting-started"
                                             className="inline-flex rounded-full bg-[#DD8500] px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-sm transition hover:bg-[#c67600]"
                                         >
-                                            Request a Free Consultation
+                                            Request Information
                                         </Link>
                                     </div>
                                 </div>

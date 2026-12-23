@@ -60,13 +60,6 @@ export default async function LocalContactUsPage({
     const locationBrandName =
         `Cerna Homecare ${areaName}`;
 
-    const fullAddress = [
-        location.addressLine1,
-        location.addressLine2,
-    ]
-        .filter(Boolean)
-        .join(", ");
-
     const primaryPhoneHref =
         location.phones?.[0]?.href ??
         location.phoneHref;
@@ -281,31 +274,18 @@ export default async function LocalContactUsPage({
                     {/* Contact Form */}
 
                     <div className="rounded-[36px] bg-slate-50 p-8 shadow-sm ring-1 ring-slate-200 md:p-10">
-                        <p className="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-[#DD8500]">
-                            Send a Message
-                        </p>
-
                         <h2 className="text-3xl font-bold text-[#00456B]">
-                            Request Care Information
+                            Request Information
                         </h2>
 
                         <p className="mt-4 leading-7 text-slate-600">
                             Complete the form below and
                             our local {areaName} team will
-                            contact you to learn more
-                            about your care needs.
+                            contact you about your
+                            inquiry.
                         </p>
 
-                        <LocalContactForm
-                            locationSlug={locationSlug}
-                            locationName={
-                                locationBrandName
-                            }
-                            locationAreaName={areaName}
-                            locationState={
-                                location.state
-                            }
-                        />
+                        <LocalContactForm locationSlug={locationSlug} />
                     </div>
 
                     {/* Sidebar */}

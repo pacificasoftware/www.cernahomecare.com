@@ -31,6 +31,21 @@ export async function POST(request: Request) {
     const email = clean(body.email);
     const inquiryType = clean(body.inquiryType);
     const careFor = clean(body.careFor);
+
+    // Corporate submissions omit the slug; localized submissions supply it.
+    // The Cerna API resolves and validates the active office using this slug.
+    // Do not accept a browser-supplied recipient email or location ID.
+    const locationSlug = body.locationSlug === undefined
+        ? "orange-county"
+        : clean(body.locationSlug).toLowerCase();
+
+    if (
+        locationSlug.length > 120 ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(locationSlug)
+    ) {
+        return fail("Please select a valid Cerna Homecare location.", 400);
+    }
+
     const phoneDigits = phone.replace(/\D/g, "");
 
     if (
@@ -90,7 +105,7 @@ export async function POST(request: Request) {
             : `Visitor is requesting information about home care services. Care for: ${careFor}.`,
         purpose: inquiryType,
         locationId: null,
-        locationSlug: "orange-county",
+        locationSlug,
     };
 
     try {
