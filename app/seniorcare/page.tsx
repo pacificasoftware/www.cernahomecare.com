@@ -3,8 +3,8 @@
 /**
  * Cerna Homecare - conversion-focused Google Ads / Meta landing page.
  *
- * Drop-in replacement for app/seniorcare/page.tsx or
- * app/[locationSlug]/seniorcare/page.tsx.
+ * Drop-in replacement for app/seniorcare/page.tsx.
+ * Localized pages use app/[locationSlug]/seniorcare/SeniorCareLandingClient.tsx.
  *
  * The Las Vegas configuration is populated. The corporate route uses the
  * existing toll-free number. For other locations, add verified local details
@@ -19,6 +19,7 @@ import { useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { useParams } from "next/navigation";
 import { trackConsultationConversion } from "@/lib/google-ads";
+import { getSeniorCareHero } from "@/lib/seniorcare-hero";
 
 type Testimonial = {
     quote: string;
@@ -60,7 +61,7 @@ const LOCATIONS: Record<string, LocationConfig> = {
     },
 };
 
-const HERO_IMAGE = "/assets/lady_caretaker.png";
+const DEFAULT_HERO_IMAGE = "/seniorcare/locations/orange-county.webp";
 const PRIVACY_URL = "/privacy-policy";
 
 // The existing /api/sendemail route requires a valid email address.
@@ -356,28 +357,18 @@ function LeadForm({
             ) : (
                 <form
                     onSubmit={handleSubmit}
-                        onFocusCapture={(event) => {
-                            const target = event.target;
-
-                            if (
-                                (target instanceof HTMLInputElement ||
-                                    target instanceof HTMLSelectElement) &&
-                                ["name", "phone", "email", "careFor"].includes(target.name)
-                            ) {
-                                trackFormStart();
-                            }
-                        }}
                     className="mt-5 space-y-3.5"
                 >
                     <div>
                         <label htmlFor="seniorcare-name" className="mb-1 block text-sm font-semibold">Full name</label>
-                        <input id="seniorcare-name" name="name" autoComplete="name" required maxLength={120} placeholder="Your full name" className={INPUT_CLASS} />
+                        <input id="seniorcare-name" name="name" onFocus={trackFormStart} autoComplete="name" required maxLength={120} placeholder="Your full name" className={INPUT_CLASS} />
                     </div>
                     <div>
                         <label htmlFor="seniorcare-phone" className="mb-1 block text-sm font-semibold">Phone number</label>
                         <input
                             id="seniorcare-phone"
                             name="phone"
+                            onFocus={trackFormStart}
                             type="tel"
                             inputMode="tel"
                             autoComplete="tel"
@@ -394,6 +385,7 @@ function LeadForm({
                         <input
                             id="seniorcare-email"
                             name="email"
+                            onFocus={trackFormStart}
                             type="email"
                             autoComplete="email"
                             required={REQUIRE_EMAIL}
@@ -404,7 +396,7 @@ function LeadForm({
                     </div>
                     <div>
                         <label htmlFor="seniorcare-care-for" className="mb-1 block text-sm font-semibold">Who needs care?</label>
-                        <select id="seniorcare-care-for" name="careFor" required defaultValue="" className={INPUT_CLASS}>
+                        <select id="seniorcare-care-for" name="careFor" onFocus={trackFormStart} required defaultValue="" className={INPUT_CLASS}>
                             <option value="" disabled>Please select</option>
                             {CARE_FOR_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
                         </select>
@@ -460,9 +452,7 @@ export default function SeniorCareLandingPage() {
         : undefined;
     const location = localConfig ?? CORPORATE;
     const isLocal = Boolean(localConfig);
-    const headline = isLocal
-        ? `Compassionate In-Home Senior Care in ${location.name}`
-        : "Compassionate In-Home Senior Care";
+    const hero = getSeniorCareHero(locationSlug, isLocal ? location.name : null, DEFAULT_HERO_IMAGE);
 
     const faq = [
         {
@@ -520,14 +510,17 @@ export default function SeniorCareLandingPage() {
                 </header>
 
                 <section className="mx-auto grid max-w-[1240px] items-start gap-x-10 gap-y-6 px-4 pb-8 pt-7 sm:px-8 sm:pt-10 lg:grid-cols-[1.08fr_0.92fr] lg:px-12 lg:pb-12 lg:pt-12">
-                    <div className="lg:col-start-1 lg:row-start-1">
+                    <div className="min-w-0 [container-type:inline-size] lg:col-start-1 lg:row-start-1">
                         <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-[#517BA1]">
                             {isLocal && location.areas?.length
                                 ? `Serving ${location.areas.slice(0, 3).join(" · ")}`
                                 : "Personalized care for your family"}
                         </p>
-                        <h1 className="font-serif text-[clamp(2.25rem,4.1vw,3.9rem)] leading-[1.06] tracking-[-0.04em] text-[#203A55]">
-                            {headline}
+                        <h1 className="font-serif leading-[1.08] tracking-[-0.04em] text-[#203A55]">
+                            <span className="block text-[clamp(1rem,5.4cqw,2.375rem)] sm:whitespace-nowrap">
+                                Compassionate In-Home Senior Care
+                            </span>
+                            {isLocal && <span className="mt-1 block text-[clamp(1.9rem,7.2cqw,3rem)] leading-[1.08]">in {location.name}</span>}
                         </h1>
                         <p className="mt-4 max-w-[580px] text-base leading-relaxed text-[#566B7F] sm:text-lg">
                             Helping your loved ones remain safe, comfortable and independent in the comfort of their own home.
@@ -551,11 +544,20 @@ export default function SeniorCareLandingPage() {
 
                     <div className="relative min-w-0 overflow-hidden rounded-[28px_8px_28px_8px] bg-[#D8E8F1] lg:col-start-1 lg:row-start-2">
                         <img
-                            src={HERO_IMAGE}
-                            alt="Caregiver sharing a warm moment with an older adult at home"
-                            className="h-[220px] w-full object-cover object-[center_42%] sm:h-[270px] lg:h-[250px]"
-                            width={900}
-                            height={500}
+                            src={hero.src}
+                            alt={hero.alt}
+                            onError={(event) => {
+                                const image = event.currentTarget;
+                                if (image.dataset.fallbackApplied === "true") return;
+                                image.dataset.fallbackApplied = "true";
+                                image.alt = "Caregiver sharing a warm moment with an older adult at home";
+                                image.style.objectPosition = "center 42%";
+                                image.src = DEFAULT_HERO_IMAGE;
+                            }}
+                            className="h-[220px] w-full object-cover sm:h-[270px] lg:h-[250px]"
+                            style={{ objectPosition: hero.src === DEFAULT_HERO_IMAGE ? "center 42%" : "center 20%" }}
+                            width={hero.src === DEFAULT_HERO_IMAGE ? 900 : 1200}
+                            height={hero.src === DEFAULT_HERO_IMAGE ? 500 : 800}
                             fetchPriority="high"
                         />
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#173C60]/85 to-transparent px-5 pb-4 pt-10 text-white">
