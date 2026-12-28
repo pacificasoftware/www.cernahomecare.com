@@ -555,7 +555,7 @@ export default function SeniorCareLandingPage() {
                                 image.src = DEFAULT_HERO_IMAGE;
                             }}
                             className="h-[220px] w-full object-cover sm:h-[270px] lg:h-[250px]"
-                            style={{ objectPosition: hero.src === DEFAULT_HERO_IMAGE ? "center 42%" : "center 20%" }}
+                            style={{ objectPosition: hero.src === DEFAULT_HERO_IMAGE ? "center 1%" : "center 20%" }}
                             width={hero.src === DEFAULT_HERO_IMAGE ? 900 : 1200}
                             height={hero.src === DEFAULT_HERO_IMAGE ? 500 : 800}
                             fetchPriority="high"
